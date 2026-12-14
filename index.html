@@ -420,7 +420,7 @@ body:has(.moonlit) #galaxy{filter:saturate(1.15) brightness(.38)}
   </div>
   <output id="name" hidden aria-live="polite"></output>
   <div id="messageLine" role="status">展开书页…</div>
-  <dialog id="letter" data-board="https://heart-parlour.heart-parlour.workers.dev/api/board" aria-labelledby="letterTitle">
+  <dialog id="letter" data-board="https://inland-guineafowl-d1dahwd709ddc1-1559177048.ap-shanghai.app.tcloudbase.com/api/board" aria-labelledby="letterTitle">
   <button id="dismiss" data-icon="x" title="关闭"></button>
   <h2 id="letterTitle">红心留言板</h2>
   <section id="postOffice">
@@ -995,7 +995,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       (target.isConnected?target:feed).textContent=message;
     }finally{if(token===generation)busy(false)}
   }
-  async function loadPage(current,older=false,auth=''){
+  async function loadPage(current,older=false,auth=editing?ownerKey:''){
     const data=await request('GET',null,{cursor:older?before:null,auth});
     if(!current())return;
     if(!older){
